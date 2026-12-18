@@ -73,10 +73,10 @@
     },
     {
       "@type": "Question",
-      "name": "Apa beda Bayar 6 Gratis 1 dan Bayar 12 Gratis 3?",
+      "name": "Apa beda Bayar 5 Gratis 1 dan Bayar 9 Gratis 3?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Itu pilihan Advance Payment khusus CBN Fiber: bayar 6 bulan di muka dapat gratis 1 bulan, bayar 12 bulan di muka dapat gratis 3 bulan. Harganya dihitung dari harga promo setelah diskon, jadi lebih hemat dari bayar bulanan."
+        "text": "Itu pilihan Advance Payment khusus CBN Fiber: bayar 5 bulan di muka dapat layanan 6 bulan (gratis 1), bayar 9 bulan di muka dapat layanan 12 bulan (gratis 3). Harganya dari harga dasar tanpa diskon, sudah termasuk admin dan PPN."
       }
     }
   ]
@@ -345,11 +345,11 @@ footer p{margin:0;font-size:14px;line-height:1.6}
     <div class="advance-box">
       <div class="advance-head">
         <strong>Daftar Harga Advance Payment — CBN Fiber (Promo)</strong>
-        <p>Bayar 6 Gratis 1 bulan • Bayar 12 Gratis 3 bulan</p>
+        <p>Bayar 5 Gratis 1 bulan • Bayar 9 Gratis 3 bulan</p>
       </div>
       <div>
         <table aria-label="Harga Advance Payment CBN Fiber Promo">
-          <thead><tr><th>Paket</th><th>Speed Booster</th><th>Bulanan Promo</th><th>Bayar 6 Gratis 1</th><th>Bayar 12 Gratis 3</th></tr></thead>
+          <thead><tr><th>Paket</th><th>Speed Booster</th><th>Bulanan Promo</th><th>Bayar 5 Gratis 1</th><th>Bayar 9 Gratis 3</th></tr></thead>
           <tbody id="advanceBody"></tbody>
         </table>
       </div>
@@ -403,7 +403,7 @@ footer p{margin:0;font-size:14px;line-height:1.6}
       <details><summary>Wilayah mana saja yang terjangkau di Palembang dan Banyuasin?</summary><p>Layanan CBN Fiber tersedia di banyak area Palembang dan Banyuasin. Isi formulir pendaftaran atau chat WhatsApp, tim kami akan cek ketersediaan jaringan di alamat pemasangan kamu terlebih dahulu — gratis.</p></details>
       <details><summary>Apakah biaya pemasangan benar-benar gratis?</summary><p>Ya, biaya pemasangan gratis. Harga paket yang tampil di halaman ini sudah termasuk PPN 11% dan admin Rp5.000 per bulan, tanpa biaya tersembunyi.</p></details>
       <details><summary>Bagaimana cara membayar tagihan CBN?</summary><p>Pembayaran hanya melalui kanal resmi CBN. Jangan pernah membayar tagihan kepada oknum atau perorangan yang mengatasnamakan CBN.</p></details>
-      <details><summary>Apa beda Bayar 6 Gratis 1 dan Bayar 12 Gratis 3?</summary><p>Itu pilihan Advance Payment khusus CBN Fiber: bayar 6 bulan di muka dapat gratis 1 bulan, bayar 12 bulan di muka dapat gratis 3 bulan. Harganya dihitung dari harga promo setelah diskon, jadi lebih hemat dari bayar bulanan.</p></details>
+      <details><summary>Apa beda Bayar 5 Gratis 1 dan Bayar 9 Gratis 3?</summary><p>Itu pilihan Advance Payment khusus CBN Fiber: bayar 5 bulan di muka dapat layanan 6 bulan (gratis 1), bayar 9 bulan di muka dapat layanan 12 bulan (gratis 3). Harganya dari harga dasar tanpa diskon, sudah termasuk admin dan PPN.</p></details>
     </div>
     <div class="warn-box"><strong>⚠️ Penting:</strong> Jangan bayar tagihan Anda kepada oknum. Pembayaran hanya melalui kanal resmi CBN.</div>
   </div>
@@ -449,8 +449,8 @@ footer p{margin:0;font-size:14px;line-height:1.6}
           <label for="fBayar">Cara bayar</label>
           <select id="fBayar">
             <option value="bulanan">Bulanan</option>
-            <option value="adv6">Advance — Bayar 6 Gratis 1</option>
-            <option value="adv12">Advance — Bayar 12 Gratis 3</option>
+            <option value="adv6">Advance — Bayar 5 Gratis 1</option>
+            <option value="adv12">Advance — Bayar 9 Gratis 3</option>
           </select>
           <p id="bayarHint" style="margin:6px 0 0;font-size:12.5px;color:var(--muted)">Advance Payment hanya berlaku untuk CBN Fiber.</p>
         </div>
@@ -580,8 +580,8 @@ DATA.fiber.items.forEach(function(it){
     '<td data-label="Paket"><strong>' + it.name + '</strong></td>' +
     '<td data-label="Speed Booster">' + it.boost + ' Mbps</td>' +
     '<td class="price" data-label="Bulanan Promo">' + rp(monthly(it.discPrice)) + '</td>' +
-    '<td class="price red" data-label="Bayar 6 Gratis 1">' + rp(advance(it.discPrice, 6)) + '</td>' +
-    '<td class="price red" data-label="Bayar 12 Gratis 3">' + rp(advance(it.discPrice, 12)) + '</td>';
+    '<td class="price red" data-label="Bayar 5 Gratis 1">' + rp(advance(it.normalBase, 5)) + '</td>' +
+    '<td class="price red" data-label="Bayar 9 Gratis 3">' + rp(advance(it.normalBase, 9)) + '</td>';
   advBody.appendChild(tr);
 });
 
@@ -638,19 +638,19 @@ function updateBayarOptions(){
   }
   if(!isFiber && fBayar.value !== "bulanan"){ fBayar.value = "bulanan"; }
   bayarHint.textContent = isFiber
-    ? "Advance Payment tersedia untuk CBN Fiber: Bayar 6 Gratis 1, Bayar 12 Gratis 3."
+    ? "Advance Payment tersedia untuk CBN Fiber: Bayar 5 Gratis 1, Bayar 9 Gratis 3."
     : "Advance Payment hanya berlaku untuk CBN Fiber. Layanan ini hanya tersedia pembayaran Bulanan.";
 }
 function bayarLabel(v){
-  if(v==="adv6") return "Advance — Bayar 6 Gratis 1";
-  if(v==="adv12") return "Advance — Bayar 12 Gratis 3";
+  if(v==="adv6") return "Advance — Bayar 5 Gratis 1";
+  if(v==="adv12") return "Advance — Bayar 9 Gratis 3";
   return "Bulanan";
 }
 function calcTotal(){
   var cur = currentItem();
   var it = cur.item;
-  if(cur.key === "fiber" && fBayar.value === "adv6") return advance(it.discPrice, 6);
-  if(cur.key === "fiber" && fBayar.value === "adv12") return advance(it.discPrice, 12);
+  if(cur.key === "fiber" && fBayar.value === "adv6") return advance(it.normalBase, 5);
+  if(cur.key === "fiber" && fBayar.value === "adv12") return advance(it.normalBase, 9);
   return monthly(it.discPrice);
 }
 function updateSummary(){
@@ -661,9 +661,9 @@ function updateSummary(){
   sumBayar.textContent = bayarLabel(fBayar.value);
   sumTotal.textContent = rp(calcTotal()) + (fBayar.value === "bulanan" ? " /bulan" : " (sekali bayar)");
   if(cur.key === "fiber" && fBayar.value !== "bulanan"){
-    var bln = fBayar.value === "adv6" ? 6 : 12;
+    var bln = fBayar.value === "adv6" ? 5 : 9;
     var gratis = fBayar.value === "adv6" ? 1 : 3;
-    sumNote.textContent = "Dihitung dari harga setelah diskon " + rp(it.discPrice) + " × " + bln + " bulan + admin, sudah termasuk PPN. Gratis " + gratis + " bulan.";
+    sumNote.textContent = "Dihitung dari harga dasar " + rp(it.normalBase) + " × " + bln + " bulan + admin, sudah termasuk PPN. Gratis " + gratis + " bulan.";
   } else {
     sumNote.textContent = "Harga promo per bulan, sudah termasuk PPN 11% + admin Rp5.000. Gratis biaya pemasangan.";
   }
